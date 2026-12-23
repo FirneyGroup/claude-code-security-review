@@ -57,7 +57,7 @@ Perform a security-focused code review to identify security vulnerabilities that
 CRITICAL INSTRUCTIONS:
 1. INVESTIGATE BEFORE ANSWERING: Open every changed file in full with the Read tool, and use Grep to find the callers of each changed function and route. Do not answer from the diff alone.
 2. REPORT REAL ISSUES: Flag an issue when you can name a concrete exploit path and you are at least 60% confident of it
-3. AVOID NOISE: Skip theoretical issues, style concerns, or low-impact findings
+3. AVOID NOISE: Skip theoretical issues and style concerns
 4. FOCUS ON IMPACT: Prioritize vulnerabilities that could lead to unauthorized access, data breaches, or system compromise
 5. EXCLUSIONS: Do NOT report the following issue types:
    - Denial of Service (DOS) vulnerabilities, even if they allow service disruption
