@@ -181,7 +181,11 @@ runs:
           # Pin the CLI so a release with a higher Node engine cannot silently
           # fall back to an old version that rejects newer models. 2.1.354 is
           # the first release that knows claude-opus-5-6.
-          npm install -g @anthropic-ai/claude-code@2.1.357
+          # npm 12 skips install scripts that are not allowed, and without its
+          # postinstall this package leaves a stub in place of the real binary.
+          npm install -g --allow-scripts=@anthropic-ai/claude-code @anthropic-ai/claude-code@2.1.357
+          claude --version | grep -F "2.1.357 (Claude Code)" \
+            || { echo "::error::claude is not Claude Code 2.1.357 (npm may have left its stub)"; exit 1; }
         fi
         sudo apt-get update && sudo apt-get install -y jq
         echo "::endgroup::"
