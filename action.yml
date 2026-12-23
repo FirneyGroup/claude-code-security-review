@@ -33,6 +33,11 @@ inputs:
     required: false
     default: ''
 
+  claude-effort:
+    description: 'Claude Code effort level for the scan (low, medium, high, xhigh, max). Defaults to high.'
+    required: false
+    default: ''
+
   claude-model:
     description: 'Claude model to use for security analysis (e.g., claude-sonnet-4-20250514)'
     required: false
@@ -195,6 +200,7 @@ runs:
         FALSE_POSITIVE_FILTERING_INSTRUCTIONS: ${{ inputs.false-positive-filtering-instructions }}
         CUSTOM_SECURITY_SCAN_INSTRUCTIONS: ${{ inputs.custom-security-scan-instructions }}
         CLAUDE_MODEL: ${{ inputs.claude-model }}
+        CLAUDE_EFFORT: ${{ inputs.claude-effort }}
         CLAUDECODE_TIMEOUT: ${{ inputs.claudecode-timeout }}
         ACTION_PATH: ${{ github.action_path }}
       run: |

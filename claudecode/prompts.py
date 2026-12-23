@@ -52,13 +52,14 @@ Files modified:
 {files_changed}{diff_section}
 
 OBJECTIVE:
-Perform a security-focused code review to identify HIGH-CONFIDENCE security vulnerabilities that could have real exploitation potential. This is not a general code review - focus ONLY on security implications newly added by this PR. Do not comment on existing security concerns.
+Perform a security-focused code review to identify security vulnerabilities that could have real exploitation potential. This is not a general code review - focus ONLY on security implications newly added by this PR. Do not comment on existing security concerns.
 
 CRITICAL INSTRUCTIONS:
-1. MINIMIZE FALSE POSITIVES: Only flag issues where you're >80% confident of actual exploitability
-2. AVOID NOISE: Skip theoretical issues, style concerns, or low-impact findings
-3. FOCUS ON IMPACT: Prioritize vulnerabilities that could lead to unauthorized access, data breaches, or system compromise
-4. EXCLUSIONS: Do NOT report the following issue types:
+1. INVESTIGATE BEFORE ANSWERING: Open every changed file in full with the Read tool, and use Grep to find the callers of each changed function and route. Do not answer from the diff alone.
+2. REPORT REAL ISSUES: Flag an issue when you can name a concrete exploit path and you are at least 60% confident of it
+3. AVOID NOISE: Skip theoretical issues, style concerns, or low-impact findings
+4. FOCUS ON IMPACT: Prioritize vulnerabilities that could lead to unauthorized access, data breaches, or system compromise
+5. EXCLUSIONS: Do NOT report the following issue types:
    - Denial of Service (DOS) vulnerabilities, even if they allow service disruption
    - Secrets or sensitive data stored on disk (these are handled by other processes)
    - Rate limiting or resource exhaustion issues
@@ -145,7 +146,7 @@ You MUST output your findings as structured JSON with this exact schema:
     "high_severity": 1,
     "medium_severity": 0,
     "low_severity": 0,
-    "review_completed": true,
+    "review_completed": true
   }}
 }}
 
@@ -158,10 +159,11 @@ CONFIDENCE SCORING:
 - 0.9-1.0: Certain exploit path identified, tested if possible
 - 0.8-0.9: Clear vulnerability pattern with known exploitation methods  
 - 0.7-0.8: Suspicious pattern requiring specific conditions to exploit
-- Below 0.7: Don't report (too speculative)
+- 0.6-0.7: Plausible exploit path that depends on how the code is deployed or called
+- Below 0.6: Don't report (too speculative)
 
 FINAL REMINDER:
-Focus on HIGH and MEDIUM findings only. Better to miss some theoretical issues than flood the report with false positives. Each finding should be something a security engineer would confidently raise in a PR review.
+Report HIGH, MEDIUM and LOW findings. Each finding must name a concrete exploit path that a security engineer would raise in a PR review.
 
 IMPORTANT EXCLUSIONS - DO NOT REPORT:
 - Denial of Service (DOS) vulnerabilities or resource exhaustion attacks
