@@ -6,8 +6,8 @@ import os
 
 # API Configuration
 DEFAULT_CLAUDE_MODEL = os.environ.get('CLAUDE_MODEL') or 'claude-opus-4-1-20250805'
-# Without an explicit level the CLI runs Opus 5.5/5.6 at medium, where the scan
-# answers from the diff in a few seconds and rarely opens the changed files.
+# Claude Code 2.1.354 and later start Opus 5.6 at medium effort, so set the
+# level explicitly rather than rely on the CLI's default for the model.
 DEFAULT_CLAUDE_EFFORT = os.environ.get('CLAUDE_EFFORT') or 'high'
 DEFAULT_TIMEOUT_SECONDS = 180  # 3 minutes
 DEFAULT_MAX_RETRIES = 3
