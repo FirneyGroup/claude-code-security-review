@@ -21,6 +21,7 @@ from claudecode.json_parser import parse_json_with_fallbacks
 from claudecode.constants import (
     EXIT_CONFIGURATION_ERROR,
     DEFAULT_CLAUDE_MODEL,
+    DEFAULT_CLAUDE_EFFORT,
     EXIT_SUCCESS,
     EXIT_GENERAL_ERROR,
     SUBPROCESS_TIMEOUT
@@ -225,6 +226,7 @@ class SimpleClaudeRunner:
                 'claude',
                 '--output-format', 'json',
                 '--model', DEFAULT_CLAUDE_MODEL,
+                '--effort', DEFAULT_CLAUDE_EFFORT,
                 '--disallowed-tools', 'Bash(ps:*)'
             ]
             
@@ -270,6 +272,12 @@ class SimpleClaudeRunner:
                         attempt == 0):
                         continue  # Retry
                     
+                    # A scan that ends in one or two turns answered from the diff alone;
+                    # log the depth so that shows up in the run log.
+                    if isinstance(parsed_result, dict):
+                        print(f"[Info] Claude scan depth: num_turns={parsed_result.get('num_turns')} "
+                              f"duration_ms={parsed_result.get('duration_ms')} effort={DEFAULT_CLAUDE_EFFORT}",
+                              file=sys.stderr)
                     # Extract security findings
                     parsed_results = self._extract_security_findings(parsed_result)
                     return True, "", parsed_results

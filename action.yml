@@ -33,6 +33,11 @@ inputs:
     required: false
     default: ''
 
+  claude-effort:
+    description: 'Claude Code effort level for the scan (low, medium, high, xhigh, max). Defaults to high.'
+    required: false
+    default: ''
+
   claude-model:
     description: 'Claude model to use for security analysis (e.g., claude-sonnet-4-20250514)'
     required: false
@@ -174,8 +179,9 @@ runs:
         if [ "${{ steps.claudecode-check.outputs.enable_claudecode }}" == "true" ]; then
           pip install -r "$ACTION_PATH/claudecode/requirements.txt"
           # Pin the CLI so a release with a higher Node engine cannot silently
-          # fall back to an old version that rejects newer models.
-          npm install -g @anthropic-ai/claude-code@2.1.295
+          # fall back to an old version that rejects newer models. 2.1.354 is
+          # the first release that knows claude-opus-5-6.
+          npm install -g @anthropic-ai/claude-code@2.1.357
         fi
         sudo apt-get update && sudo apt-get install -y jq
         echo "::endgroup::"
@@ -195,6 +201,7 @@ runs:
         FALSE_POSITIVE_FILTERING_INSTRUCTIONS: ${{ inputs.false-positive-filtering-instructions }}
         CUSTOM_SECURITY_SCAN_INSTRUCTIONS: ${{ inputs.custom-security-scan-instructions }}
         CLAUDE_MODEL: ${{ inputs.claude-model }}
+        CLAUDE_EFFORT: ${{ inputs.claude-effort }}
         CLAUDECODE_TIMEOUT: ${{ inputs.claudecode-timeout }}
         ACTION_PATH: ${{ github.action_path }}
       run: |
